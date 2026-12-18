@@ -17,7 +17,7 @@ target_include_directories(ertmeshentry PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries(
   ertmeshentry
   PRIVATE $<BUILD_INTERFACE:oe_includes>
-  INTERFACE ertttls ertlibc openenclave::oehostepoll openenclave::oehostfs
+  INTERFACE ertlibc openenclave::oehostepoll openenclave::oehostfs
             openenclave::oehostresolver openenclave::oehostsock)
 set_property(TARGET ertmeshentry PROPERTY POSITION_INDEPENDENT_CODE ON)
 
@@ -28,15 +28,8 @@ target_link_libraries(
   INTERFACE ertlibc)
 set_property(TARGET ertcalls PROPERTY POSITION_INDEPENDENT_CODE ON)
 
-add_library(ertttls ttls.cpp $<TARGET_OBJECTS:ttlsobj>)
-target_link_libraries(
-  ertttls
-  PRIVATE $<BUILD_INTERFACE:oe_includes> $<BUILD_INTERFACE:ttls>
-  INTERFACE ertlibc openenclave::oehostsock)
-set_property(TARGET ertttls PROPERTY POSITION_INDEPENDENT_CODE ON)
-
 install(
-  TARGETS ertdeventry ertmeshentry ertcalls ertttls
+  TARGETS ertdeventry ertmeshentry ertcalls
   EXPORT openenclave-targets
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/openenclave/enclave)
 

@@ -21,12 +21,6 @@ target_include_directories(
   oe_includes INTERFACE ert/include ${OESRCDIR}/include
                         ${OEBUILDDIR}/openenclave/output/include)
 
-set(TTLS_NOTEST True)
-set(TTLS_OPENSSL True)
-add_subdirectory(../3rdparty/ttls ttls)
-target_include_directories(
-  ttlsobj PUBLIC ${OEBUILDDIR}/openenclave-install/include/openenclave/3rdparty)
-
 add_subdirectory(ertlibc)
 add_subdirectory(meshpremain)
 add_subdirectory(tools/erthost)
