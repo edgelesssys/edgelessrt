@@ -50,13 +50,6 @@ void ert_copy_strings_from_host_to_enclave(
     size_t count);
 
 /**
- * Initialize Transparent TLS.
- *
- * @param config Configuration string as JSON.
- */
-void ert_init_ttls(const char* config);
-
-/**
  * Restart the process hosting this enclave.
  */
 void ert_restart_host_process(void);
